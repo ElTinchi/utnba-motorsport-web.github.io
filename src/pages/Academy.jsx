@@ -6,8 +6,8 @@ import AnimatedNumber from '../components/AnimatedNumber';
 import '../styles/academy.css';
 
 const CATEGORY_LOGOS = [
-  '/assets/img/academy/rookie-utnba.png',
-  '/assets/img/academy/baja-utnba.png',
+  '/assets/img/academy/rookie-utnba-800.png',
+  '/assets/img/academy/baja-utnba-800.png',
   '/assets/img/logo.png',
 ];
 

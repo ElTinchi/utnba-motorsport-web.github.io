@@ -4,6 +4,7 @@ import useReducedMotion from '../hooks/useReducedMotion';
 import { useTranslation } from 'react-i18next';
 import { COMMERCIAL_CONTACT_HREF } from '../routes';
 import { loadCarModel } from './carModel.js';
+import { shouldConserveData } from '../utils/connection.js';
 import '../styles/car-scroll-scene.css';
 
 // Reuse the viewer's local renderer; no second 3D framework or permanent render loop.
@@ -41,8 +42,8 @@ export default function CarScrollScene() {
     const start = async () => {
       if (started) return;
       started = true;
-      // Data saver keeps the immediately available poster and link to the full viewer.
-      if (navigator.connection?.saveData) return;
+      // Slow connections keep the poster and the link to the interactive viewer.
+      if (shouldConserveData(navigator.connection)) return;
       try {
         const { CarRenderer, model } = await loadCarModel();
         if (disposed) return;

@@ -17,8 +17,8 @@ import SunsetInvitation from '../components/SunsetInvitation';
 import { TRACK_PATH, CAR_KEY_POINTS, CAR_KEY_TIMES } from '../data/track.js';
 
 const ACADEMY_LOGOS = [
-  '/assets/img/academy/rookie-utnba.png',
-  '/assets/img/academy/baja-utnba.png',
+  '/assets/img/academy/rookie-utnba-800.png',
+  '/assets/img/academy/baja-utnba-800.png',
   '/assets/img/logo.png',
 ];
 
