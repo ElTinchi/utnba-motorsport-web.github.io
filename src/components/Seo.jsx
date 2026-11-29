@@ -1,9 +1,15 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { getSeoForPath } from '../seo.js';
+import { getSeoForPath, SITE_NAME, SITE_URL } from '../seo.js';
 
 const HTML_LANG = { es: 'es-AR', en: 'en', pt: 'pt-BR' };
+const WEBSITE_SCHEMA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+});
 
 export default function Seo() {
   const { pathname } = useLocation();
@@ -17,6 +23,7 @@ export default function Seo() {
       <title>{seo.title}</title>
       <meta name="description" content={seo.description} />
       <meta name="robots" content={seo.robots} />
+      {pathname === '/' && <script type="application/ld+json">{WEBSITE_SCHEMA}</script>}
       {seo.canonical && <link rel="canonical" href={seo.canonical} />}
       <link rel="describedby" href="/llms.txt" type="text/plain" />
       {seo.canonical && <link rel="alternate" type="text/markdown" href={`${seo.canonical === 'https://utnbamotorsport.com.ar/' ? `${seo.canonical}index` : seo.canonical}.md`} />}

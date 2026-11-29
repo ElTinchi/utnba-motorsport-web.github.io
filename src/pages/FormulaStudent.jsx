@@ -14,6 +14,8 @@ import CostAnimation from '../components/events/CostAnimation.jsx';
 import BusinessPlanAnimation from '../components/events/BusinessPlanAnimation.jsx';
 import '../styles/formulaStudent.css';
 
+const SAE_BRASIL_RULES_URL = 'https://saebrasil.org.br/formula-sae-brasil-mensagens-e-informativos/';
+
 // Same order in every locale's fsPage.dynamicEvents.
 const DYNAMIC_ANIMATIONS = [AccelerationAnimation, SkidPadAnimation, AutocrossAnimation, EfficiencyAnimation, EnduranceAnimation];
 const STATIC_ANIMATIONS = [DesignAnimation, CostAnimation, BusinessPlanAnimation];
@@ -67,6 +69,7 @@ export default function FormulaStudent() {
           <nav className="fs-hero__jump" aria-label={t('fsPage.jumpLabel')}>
             <a href="#pruebas-dinamicas">{t('fsPage.dynamicTitle')}</a>
             <a href="#pruebas-estaticas">{t('fsPage.staticTitle')}</a>
+            <a href="#formula-sae-argentina">{t('fsPage.argentina.jump')}</a>
             <a href="#entenderlo">{t('fsPage.learnTitle')}</a>
           </nav>
         </EditorialReveal>
@@ -81,6 +84,16 @@ export default function FormulaStudent() {
           <h2 id="fs-static-title" className="fs-events__title">{t('fsPage.staticTitle')}</h2>
           <p className="fs-events__intro">{t('fsPage.staticIntro')}</p>
           <EventList events={staticEvents} animations={STATIC_ANIMATIONS} />
+        </section>
+
+        <section id="formula-sae-argentina" className="fs-learn" aria-labelledby="fs-argentina-title">
+          <h2 id="fs-argentina-title" className="fs-events__title">{t('fsPage.argentina.title')}</h2>
+          <p className="fs-section__text">{t('fsPage.argentina.body')}</p>
+          <nav className="fs-hero__jump" aria-label={t('fsPage.argentina.linksLabel')}>
+            <NavLink to={ROUTES.car}>{t('fsPage.argentina.car')}</NavLink>
+            <NavLink to={ROUTES.joinUs}>{t('fsPage.argentina.join')}</NavLink>
+            <a href={SAE_BRASIL_RULES_URL}>{t('fsPage.argentina.rules')}</a>
+          </nav>
         </section>
 
         <section id="entenderlo" className="fs-learn" aria-labelledby="fs-learn-title">

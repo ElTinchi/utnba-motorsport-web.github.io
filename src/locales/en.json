@@ -178,6 +178,15 @@
   },
   "fsPage": {
     "kicker": "UTN BA Motorsport",
+    "argentina": {
+      "jump": "Argentina and Brazil 2027",
+      "title": "Formula SAE in Argentina: from UTN Buenos Aires to Brazil 2027",
+      "body": "Students at Universidad Tecnológica Nacional in Buenos Aires are designing and building the school's first fully electric Formula SAE car. Our goal is to compete at Formula SAE Brazil 2027. Getting the car on track means developing the chassis, battery, and powertrain and preparing the technical documentation required by the competition.",
+      "linksLabel": "The project and competition",
+      "car": "Explore the electric race car",
+      "join": "Find out how to join the team",
+      "rules": "SAE Brazil rules and official information"
+    },
     "title": "Formula SAE: the competition where the car is the exam.",
     "adaptNotice": "This page describes the Formula Student competition in general. We still have to adapt the specifics to the Formula SAE Brazil rulebook — we'll fill that in as the project moves forward.",
     "sections": [

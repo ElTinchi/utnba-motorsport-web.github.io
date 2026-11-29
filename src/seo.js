@@ -29,8 +29,8 @@ const SEO_BY_PATH = {
     description: 'Rookie, Baja SAE y Fórmula SAE forman el recorrido práctico con el que estudiantes de UTN Buenos Aires aprenden ingeniería construyendo.',
   },
   [ROUTES.aboutFormulaStudent]: {
-    title: `Qué es la Fórmula SAE (FSAE) | ${SITE_NAME}`,
-    description: 'La Fórmula SAE (FSAE o Fórmula Student) es la competencia universitaria donde estudiantes diseñan, fabrican y corren su propio auto. Cómo funciona y qué pruebas tiene.',
+    title: `Fórmula SAE y Formula Student en Argentina | ${SITE_NAME}`,
+    description: 'Conocé las pruebas de Fórmula SAE y Formula Student, cómo se evalúan los autos y cómo se prepara el equipo eléctrico de la UTN Buenos Aires para Brasil 2027.',
   },
   [ROUTES.joinUs]: {
     title: `Sumate al equipo de Fórmula SAE | ${SITE_NAME}`,

@@ -178,8 +178,17 @@
   },
   "fsPage": {
     "kicker": "UTN BA Motorsport",
-    "title": "Fórmula SAE: la competencia donde el auto es el examen.",
-    "adaptNotice": "Esta página describe la competencia de Fórmula Student en general. Todavía nos falta ajustar los detalles específicos al reglamento de Fórmula SAE Brasil — lo vamos completando a medida que avanza el proyecto.",
+    "title": "Qué es la Fórmula SAE y cómo se compite en Formula Student",
+    "adaptNotice": "Los puntajes que mostramos son orientativos. Las reglas y la puntuación pueden variar según la sede, la categoría y la edición.",
+    "argentina": {
+      "jump": "Argentina y Brasil 2027",
+      "title": "Fórmula SAE en Argentina: de la UTN Buenos Aires a Brasil 2027",
+      "body": "Desde Buenos Aires, estudiantes de la UTN Facultad Regional Buenos Aires diseñamos y construimos el primer monoplaza de Fórmula SAE 100 % eléctrico de la facultad. Nuestro objetivo es competir en Fórmula SAE Brasil 2027. Para llegar a la pista, el equipo trabaja en el chasis, la batería, la propulsión y la documentación técnica que exige la competencia.",
+      "linksLabel": "El proyecto y la competencia",
+      "car": "Conocé el monoplaza eléctrico",
+      "join": "Consultá cómo sumarte al equipo",
+      "rules": "Reglamentos e información oficial de SAE Brasil"
+    },
     "sections": [
       {
         "number": "01",
@@ -368,7 +377,7 @@
         "pieces": "Piezas"
       }
     },
-    "lead": "Estudiantes de todo el mundo diseñan, construyen y corren su propio auto. No gana solo el más rápido: también se juzgan el diseño, los costos y el plan de negocios.",
+    "lead": "Fórmula SAE (FSAE) y Formula Student son competencias universitarias de ingeniería. Los equipos diseñan y construyen su propio auto de carrera. El resultado combina el desempeño en pista con la evaluación del diseño, los costos y el plan de negocios.",
     "jumpLabel": "Ir a una sección",
     "learnTitle": "Para entenderlo mejor"
   },

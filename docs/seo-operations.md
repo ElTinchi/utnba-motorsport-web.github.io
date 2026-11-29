@@ -3,22 +3,29 @@
 ## Estado
 
 - **Implementado y validado localmente:** HTML prerenderizado para las diez rutas públicas, Helmet para navegación cliente, catálogo central de metadatos y sitemap generado en cada build.
-- **Publicación:** el proyecto se despliega en Vercel mediante cambios en `main`. Verificar el estado del último deployment antes de confirmar publicación.
-- **Pendiente de acceso o gestión externa:** Search Console, verificación DNS y solicitud de enlace editorial a UTN FRBA.
+- **Publicación:** el sitio se publica en cPanel con el workflow manual `Deploy a cPanel (FTP)`. Confirmar el resultado del workflow y revisar el sitio público después de cada ejecución.
+- **Search Console (28/11/2026):** la propiedad de dominio está operativa y el sitemap figura como Correcto, con diez URLs descubiertas. Google eligió `/formula-sae` como canónica de esa página. La portada HTTP figura excluida por redirección a HTTPS. Se solicitó la indexación de `/sumate` y Google confirmó la recepción.
 
 ## Search Console
 
-Responsable: persona administradora del dominio / DNS.
+### Línea de base en Argentina
 
-1. En Search Console, crear o abrir la propiedad de dominio `utnbamotorsport.com.ar`.
-2. Copiar el registro TXT que Google muestre para esa propiedad y agregarlo en el proveedor DNS sin reemplazar los registros existentes.
-3. Esperar la propagación indicada por el proveedor y pulsar **Verificar**. Conservar el TXT mientras se mantenga la propiedad.
-4. Después de publicar este build, abrir `https://utnbamotorsport.com.ar/robots.txt` y `https://utnbamotorsport.com.ar/sitemap.xml`; confirmar respuesta 200 y contenido correcto.
-5. En **Sitemaps**, enviar `https://utnbamotorsport.com.ar/sitemap.xml`.
-6. En **Inspección de URLs**, comprobar `/`, `/el-equipo` y `/sponsors`: rastreo permitido, canonical declarado y seleccionado, y HTML renderizado.
-7. Solicitar indexación si la inspección lo permite. Registrar fecha y resultado; revisar cobertura después. Google decide cuándo rastrear e indexar.
+Del 30/10 al 26/11 de 2026, búsqueda web, país Argentina. Total de la propiedad: 39 clics, 879 impresiones, 4,4 % de CTR y posición media 7,0.
 
-Evidencia pendiente: propiedad verificada, captura o exportación de estado del sitemap y resultados de inspección de las tres URLs. No se dispone aquí de acceso a la cuenta ni se generó un registro DNS.
+| Consulta | Clics | Impresiones | CTR | Posición media |
+| --- | ---: | ---: | ---: | ---: |
+| `utn ba motorsport` | 8 | 14 | 57,1 % | 1,1 |
+| `formula student` | 0 | 302 | 0 % | 6,6 |
+| `formula sae` | 2 | 154 | 1,3 % | 7,9 |
+| `formula sae argentina` | 1 | 16 | 6,3 % | 6,4 |
+| `formula student argentina` | 0 | 10 | 0 % | 7,4 |
+
+### Verificación y seguimiento
+
+1. Verificar que `/formula-sae` responde correctamente y que `/formula-student` redirige allí. Conservar esa redirección, porque la URL vieja todavía registra impresiones. Comprobar que `/index.html` redirige a `/` y que el sitemap lista solo rutas canónicas.
+2. Inspeccionar `/formula-sae` y solicitar que Google vuelva a rastrearla después del despliegue. Revisar si se indexó `/sumate`, que figuraba como descubierta sin rastreo.
+3. Comparar períodos de 28 días con el mismo filtro de Argentina. Seguir los clics, las impresiones, el CTR y la posición de cada consulta y el traspaso de impresiones desde `/formula-student` hacia `/formula-sae`.
+4. Buscar referencias editoriales desde páginas institucionales o notas técnicas. Search Console registra cuatro enlaces externos de `utn.edu.ar` y ninguno hacia `/formula-sae`. Una nota sobre el desarrollo del auto puede enlazar la guía de la competencia o `/el-auto` si acompaña el contenido.
 
 ## Borrador de solicitud de enlace institucional
 

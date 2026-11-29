@@ -178,6 +178,15 @@
   },
   "fsPage": {
     "kicker": "UTN BA Motorsport",
+    "argentina": {
+      "jump": "Argentina e Brasil 2027",
+      "title": "Fórmula SAE na Argentina: da UTN Buenos Aires ao Brasil 2027",
+      "body": "Estudantes da Universidad Tecnológica Nacional em Buenos Aires estão projetando e construindo o primeiro monoposto de Fórmula SAE 100% elétrico da faculdade. Nosso objetivo é competir na Fórmula SAE Brasil 2027. Para chegar à pista, a equipe desenvolve o chassi, a bateria e o sistema de propulsão e prepara a documentação técnica exigida pela competição.",
+      "linksLabel": "O projeto e a competição",
+      "car": "Conheça o monoposto elétrico",
+      "join": "Saiba como entrar para a equipe",
+      "rules": "Regulamentos e informações oficiais da SAE Brasil"
+    },
     "title": "Fórmula SAE: a competição em que o carro é a prova.",
     "adaptNotice": "Esta página descreve a competição de Fórmula Student de forma geral. Ainda precisamos ajustar os detalhes específicos ao regulamento da Fórmula SAE Brasil — vamos completar isso conforme o projeto avança.",
     "sections": [

@@ -11,6 +11,9 @@
   RewriteRule ^motorsport/?$ /la-academia [R=301,L,NE]
   RewriteRule ^contacto/?$ /sumate [R=301,L,NE]
   RewriteRule ^formula-student/?$ /formula-sae [R=301,L,NE]
+  # Solo las peticiones externas de index.html; el rewrite interno debe seguir sirviendo el HTML.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+  RewriteRule ^index\.html$ / [R=301,L,NE,NC]
   RewriteCond %{REQUEST_URI} !/$
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+)$ $1/index.html [L]
