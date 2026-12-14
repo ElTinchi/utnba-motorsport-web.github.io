@@ -70,11 +70,11 @@
     "useLight": "Use light mode",
     "useDark": "Use dark mode"
   },
-  "dinner": {
-    "kicker": "An invitation from UTN BA Motorsport",
-    "title": "Sunset",
-    "body": "Join the team for an event supporting our electric Formula SAE car. Proceeds help bring the project to the track.",
-    "cta": "Reserve your ticket"
+  "donate": {
+    "kicker": "Join the project",
+    "title": "Want to support the team?",
+    "body": "Thanks to everyone who came to Sunset. We're taking our electric Formula SAE car to the track: you can donate by bank transfer or Mercado Pago, or leave us your contact to hear what's next.",
+    "cta": "I want to donate"
   },
   "footer": {
     "copyright": "© {{year}} UTN BA Motorsport · Universidad Tecnológica Nacional · Facultad Regional Buenos Aires",

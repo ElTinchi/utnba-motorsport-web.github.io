@@ -13,7 +13,7 @@ import AnimatedNumber from '../components/AnimatedNumber';
 import EditorialReveal from '../components/EditorialReveal';
 import StaggerList from '../components/StaggerList';
 import '../styles/home.css';
-import SunsetInvitation from '../components/SunsetInvitation';
+import SupportInvitation from '../components/SupportInvitation';
 import { TRACK_PATH, CAR_KEY_POINTS, CAR_KEY_TIMES } from '../data/track.js';
 
 const ACADEMY_LOGOS = [
@@ -186,7 +186,7 @@ export default function Home() {
             </NavLink>
           </div>
         </section>
-        <SunsetInvitation />
+        <SupportInvitation />
 
         {/* ====== Sponsors: la misma banda blanca que la página de Sponsors ====== */}
         <section className="home-sponsors" aria-labelledby="home-sponsors-title">

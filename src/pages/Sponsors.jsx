@@ -6,7 +6,7 @@ import FundingProgress from '../components/FundingProgress';
 import EditorialReveal from '../components/EditorialReveal';
 import StaggerList from '../components/StaggerList';
 import '../styles/sponsors.css';
-import SunsetInvitation from '../components/SunsetInvitation';
+import SupportInvitation from '../components/SupportInvitation';
 
 const JOURNEY_LOGOS = [
   '/assets/img/academy/rookie-utnba.png',
@@ -136,7 +136,7 @@ export default function Sponsors() {
           </div>
           <FundingProgress />
         </EditorialReveal>
-        <SunsetInvitation />
+        <SupportInvitation />
 
         <CommercialContact t={t} opportunity="after-evidence" />
 

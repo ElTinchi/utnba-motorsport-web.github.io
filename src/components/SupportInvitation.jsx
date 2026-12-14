@@ -1,19 +1,19 @@
 import { useTranslation } from 'react-i18next';
-import { DINNER_EVENT_HREF } from '../routes';
+import { DONATE_HREF } from '../routes';
 import '../styles/dinner.css';
 
-export default function SunsetInvitation() {
+export default function SupportInvitation() {
   const { t } = useTranslation();
 
   return (
-    <section className="dinner-banner" id="cena" aria-labelledby="dinner-title">
+    <section className="dinner-banner" id="aportar" aria-labelledby="donate-title">
       <div className="dinner-banner__art" aria-hidden="true"><span /></div>
       <div className="dinner-banner__content">
-        <span className="dinner-banner__kicker">{t('dinner.kicker')}</span>
-        <h2 id="dinner-title">{t('dinner.title')}</h2>
-        <p>{t('dinner.body')}</p>
-        <a href={DINNER_EVENT_HREF} className="dinner-banner__cta">
-          {t('dinner.cta')} <span aria-hidden="true">↗</span>
+        <span className="dinner-banner__kicker">{t('donate.kicker')}</span>
+        <h2 id="donate-title">{t('donate.title')}</h2>
+        <p>{t('donate.body')}</p>
+        <a href={DONATE_HREF} className="dinner-banner__cta">
+          {t('donate.cta')} <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>

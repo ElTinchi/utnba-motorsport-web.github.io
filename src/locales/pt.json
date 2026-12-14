@@ -70,11 +70,11 @@
     "useLight": "Usar modo claro",
     "useDark": "Usar modo escuro"
   },
-  "dinner": {
-    "kicker": "Um convite da UTN BA Motorsport",
-    "title": "Sunset",
-    "body": "Venha encontrar a equipe e apoiar nosso Fórmula SAE elétrico. A arrecadação ajuda a levar o projeto para a pista.",
-    "cta": "Reserve seu ingresso"
+  "donate": {
+    "kicker": "Faça parte do projeto",
+    "title": "Quer apoiar a equipe?",
+    "body": "Obrigado a todos que foram ao Sunset. Seguimos levando nosso Fórmula SAE elétrico para a pista: você pode fazer uma contribuição por transferência ou Mercado Pago, ou deixar seu contato para ficar sabendo das novidades.",
+    "cta": "Quero contribuir"
   },
   "footer": {
     "copyright": "© {{year}} UTN BA Motorsport · Universidad Tecnológica Nacional · Facultad Regional Buenos Aires",
