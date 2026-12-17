@@ -5,6 +5,7 @@ import SponsorsCarousel from '../components/SponsorsCarousel.jsx';
 import CarSpin from '../components/CarSpin.jsx';
 import { loadCarModel } from '../components/carModel.js';
 import { PHOTOS_BY_AREA } from '../components/Gallery.jsx';
+import { photosForCycle, shufflePhotos } from '../components/standPhotos.js';
 import { AREAS } from '../components/AreasGrid.jsx';
 import { PRESS } from '../data/press.js';
 import { ROUTES } from '../routes';
@@ -76,6 +77,9 @@ export default function Stand() {
   const [paused, setPaused] = useState(false);
   const navigate = useNavigate();
   const [idle, setIdle] = useState(true);
+  const shuffledPhotos = useMemo(() => Object.fromEntries(
+    Object.entries(PHOTOS_BY_AREA).map(([area, photos]) => [area, shufflePhotos(photos)])
+  ), []);
 
   // Leaving the stand: Esc (which also drops fullscreen) or the ×. Always hand back a
   // normal, non-fullscreen page so the site never stays stuck in a dark full screen.
@@ -101,7 +105,7 @@ export default function Stand() {
   // src -> short side in px, measured once; unmeasured photos are shown until known.
   const [sizes, setSizes] = useState({});
   useEffect(() => {
-    [...Object.values(PHOTOS_BY_AREA).flat(), ...NEWS.es.posts.flatMap(p => [p.image, ...(p.gallery || []).map(g => g.src)])].filter(Boolean).forEach(src => {
+    NEWS.es.posts.flatMap(p => [p.image, ...(p.gallery || []).map(g => g.src)]).filter(Boolean).forEach(src => {
       const img = new Image();
       img.onload = () => setSizes(prev => ({ ...prev, [src]: Math.min(img.naturalWidth, img.naturalHeight) }));
       img.src = src;
@@ -117,7 +121,7 @@ export default function Stand() {
     const total = [...dynamicEvents, ...staticEvents].reduce((sum, e) => sum + points(e.score), 0);
     // One slide per area with up to three of its photos; split in two blocks around the static events.
     const sharp = src => (sizes[src] ?? Infinity) >= MIN_PHOTO_SIDE;
-    const areaSlides = AREAS.map(a => ({ a, photos: (PHOTOS_BY_AREA[a.folder] || []).filter(sharp).slice(0, 3) }))
+    const areaSlides = AREAS.map(a => ({ a, photos: shuffledPhotos[a.folder] || [] }))
       .filter(({ photos }) => photos.length)
       .map(({ a, photos }) => ({
         seconds: AREA_SECONDS,
@@ -184,21 +188,23 @@ export default function Stand() {
         </figure>
       </div> },
     ].map(s => ({ ...s, taglines }));
-  }, [t, i18n.resolvedLanguage, sizes]);
+  }, [t, i18n.resolvedLanguage, sizes, shuffledPhotos]);
 
-  const slide = slides[current % slides.length];
+  const slideIndex = current % slides.length;
+  const cycle = Math.floor(current / slides.length);
+  const slide = slides[slideIndex];
 
   useEffect(() => {
     if (paused) return undefined;
-    const id = setTimeout(() => setCurrent(c => (c + 1) % slides.length), slide.seconds * 1000);
+    const id = setTimeout(() => setCurrent(c => c + 1), slide.seconds * 1000);
     return () => clearTimeout(id);
   }, [current, paused, slide.seconds, slides.length]);
 
   useEffect(() => {
     const onKey = event => {
       if (event.key === ' ') { event.preventDefault(); setPaused(p => !p); }
-      if (event.key === 'ArrowRight') setCurrent(c => (c + 1) % slides.length);
-      if (event.key === 'ArrowLeft') setCurrent(c => (c - 1 + slides.length) % slides.length);
+      if (event.key === 'ArrowRight') setCurrent(c => c + 1);
+      if (event.key === 'ArrowLeft') setCurrent(c => c > 0 ? c - 1 : slides.length - 1);
       if (event.key === 'f') document.documentElement.requestFullscreen?.().catch(() => {});
       if (event.key === 'Escape') navigate(ROUTES.home);
     };
@@ -214,7 +220,7 @@ export default function Stand() {
     body = <EventSlide Animation={Animation} event={list[i]} tagline={slide.taglines[offset + i]}
       kicker={t(kind === 'dynamic' ? 'stand.dynamicKicker' : 'stand.staticKicker', { n: i + 1, total: n })} />;
   } else if (slide.cork) {
-    body = <CorkSlide {...slide.cork} />;
+    body = <CorkSlide {...slide.cork} photos={photosForCycle(slide.cork.photos, cycle)} />;
   } else if (slide.grid) {
     body = <PhotoGridSlide {...slide.grid} />;
   } else {
@@ -223,7 +229,7 @@ export default function Stand() {
 
   return <div className="stand" data-paused={paused} data-idle={idle}>
     <div className="stand__progress" aria-hidden="true">
-      {slides.map((s, i) => <span key={i} className={i < current ? 'is-done' : i === current ? 'is-current' : ''} style={i === current ? { '--slide-seconds': `${s.seconds}s` } : undefined} />)}
+      {slides.map((s, i) => <span key={i} className={i < slideIndex ? 'is-done' : i === slideIndex ? 'is-current' : ''} style={i === slideIndex ? { '--slide-seconds': `${s.seconds}s` } : undefined} />)}
     </div>
     <NavLink to={ROUTES.home} className="stand__exit" aria-label={t('stand.exit')}>×</NavLink>
     {/* key remounts each slide, so its animation starts from the beginning */}
