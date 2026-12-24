@@ -94,6 +94,20 @@
   font-size: .86rem;
 }
 
+.campus-circuit__donate {
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding-inline: 1.1rem;
+  border: 1px solid rgb(252 246 230 / .42);
+  color: #fcf6e6;
+  font-size: .79rem;
+}
+
+.campus-circuit__donate:hover {
+  border-color: #fcf6e6;
+  background: rgb(252 246 230 / .09);
+}
+
 .campus-circuit__content {
   width: min(100% - clamp(2.5rem, 10vw, 10rem), 78rem);
   margin-inline: auto;

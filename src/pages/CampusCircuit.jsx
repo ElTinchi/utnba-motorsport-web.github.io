@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { ROUTES } from '../routes';
+import { DONATE_HREF, ROUTES } from '../routes';
 import { TRACK_FILE, CAR_MOD } from '../data/campusCircuit.js';
 import '../styles/campus-circuit.css';
 
@@ -92,6 +92,9 @@ export default function CampusCircuit() {
             <a href="#instalacion" className="campus-circuit__text-link">{t('campusCircuit.installLink')}</a>
           </div>
           <p className="campus-circuit__file">{t('campusCircuit.archive')}</p>
+          <a href={DONATE_HREF} className="btn campus-circuit__donate">
+            {t('campusCircuit.donate')} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </header>
 
