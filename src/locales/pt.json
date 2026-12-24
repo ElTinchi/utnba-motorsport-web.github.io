@@ -55,7 +55,61 @@
       "Agora imagine tudo isso com sua marca no carro."
     ]
   },
+  "campusCircuit": {
+    "title": "Circuito Campus",
+    "lede": "Pilote um Fórmula SAE no Campus Lugano da UTN no Assetto Corsa.",
+    "download": "Baixar circuito",
+    "installLink": "Como instalar",
+    "archive": "RAR · 478 MB · Assetto Corsa para PC",
+    "layout": "Traçado",
+    "length": "Extensão",
+    "pits": "Vagas nos boxes",
+    "storyTitle": "Do Campus Lugano ao simulador",
+    "story": "Criamos este circuito na UTN BA Motorsport para levar ao simulador o campus onde estudamos. Recriamos ruas e prédios da Faculdade Regional Buenos Aires e projetamos um traçado para monopostos de Fórmula SAE. Estamos desenvolvendo nosso carro elétrico para competir na Fórmula SAE Brasil em 2027.",
+    "credit": "Projeto do circuito virtual por Dante D’Amore.",
+    "teamCar": "Conheça o carro da equipe",
+    "gallery": "Imagens da pista",
+    "enlarge": "Ampliar {{photo}}",
+    "close": "Fechar foto",
+    "previous": "Foto anterior",
+    "next": "Próxima foto",
+    "photos": {
+      "recta-principal": {
+        "title": "Reta principal",
+        "alt": "Vista externa do monoposto vermelho ao lado do pórtico de largada com logotipos dos patrocinadores."
+      },
+      "vista-elevada": {
+        "title": "Vista de cima",
+        "alt": "Vista elevada da pista com placas de patrocinadores à direita."
+      },
+      "en-pista": {
+        "title": "Ao nível da pista",
+        "alt": "Vista do asfalto no Assetto Corsa na entrada de uma curva à direita."
+      },
+      "puente": {
+        "title": "Pórtico do campus",
+        "alt": "Pórtico da UTN sobre o asfalto, com placas ao fundo."
+      },
+      "curva": {
+        "title": "Setor de curvas",
+        "alt": "Curva cercada por grama, árvores e placas."
+      },
+      "campus": {
+        "title": "Campus Lugano",
+        "alt": "Vista elevada dos prédios universitários recriados ao lado do traçado."
+      }
+    },
+    "installTitle": "Como instalar o circuito",
+    "stepDownload": "<download>Baixe o arquivo RAR</download> do circuito.",
+    "stepExtract": "Extraia o RAR e copie a pasta <folder>circuitocampusutnbamotorsport</folder> para <folder>assettocorsa/content/tracks</folder>.",
+    "stepPlay": "Abra o Assetto Corsa ou o Content Manager, selecione Circuito Campus UTN.BA Motorsport, escolha um carro e vá para a pista.",
+    "carLabel": "Monoposto recomendado",
+    "carAlt": "BIZKOR 01 EV da Formula Student Vitoria no pit lane.",
+    "carDescription": "Monoposto elétrico da Formula Student Vitoria disponível como mod para Assetto Corsa. É preciso entrar na OverTake para baixar o arquivo.",
+    "carDownload": "Baixar na OverTake"
+  },
   "nav": {
+    "campusCircuit": "Circuito",
     "home": "Home",
     "news": "Novidades",
     "team": "O time",

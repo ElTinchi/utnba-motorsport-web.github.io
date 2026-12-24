@@ -68,6 +68,7 @@ export default function Header() {
               </NavLink>
             </li>
             <li><NavLink to={ROUTES.car} className="nav__link" onClick={closeAll}>{t('nav.car')}</NavLink></li>
+            <li><NavLink to={ROUTES.campusCircuit} className="nav__link" onClick={closeAll}>{t('nav.campusCircuit')}</NavLink></li>
             <li className="nav__item">
               <button
                 className="nav__dropdown-toggle"

@@ -24,6 +24,12 @@ const SEO_BY_PATH = {
     title: `El auto eléctrico de Fórmula SAE | ${SITE_NAME}`,
     description: 'Descubrí el "mini Fórmula 1" 100% eléctrico que estudiantes de UTN Buenos Aires desarrollan para competir en Fórmula SAE Brasil 2027.',
   },
+  [ROUTES.campusCircuit]: {
+    title: `Circuito Campus para Assetto Corsa | ${SITE_NAME}`,
+    description: 'Descargá el Circuito Campus UTN BA Motorsport para Assetto Corsa. Recorré el Campus Lugano en un monoplaza de Fórmula SAE y seguí la guía de instalación.',
+    image: `${SITE_URL}/assets/circuito/recta-principal.webp`,
+    imageAlt: 'Recta principal y pórtico de sponsors del Circuito Campus en Assetto Corsa',
+  },
   [ROUTES.academy]: {
     title: `Academia de Motorsport | ${SITE_NAME}`,
     description: 'Rookie, Baja SAE y Fórmula SAE forman el recorrido práctico con el que estudiantes de UTN Buenos Aires aprenden ingeniería construyendo.',
@@ -63,6 +69,8 @@ export function getSeoForPath(pathname) {
   if (!routeSeo) return { ...NOT_FOUND_SEO, pathname: normalizedPath, locale: 'es_AR' };
 
   const canonical = `${SITE_URL}${normalizedPath === '/' ? '/' : normalizedPath}`;
+  const image = routeSeo.image ?? DEFAULT_OG_IMAGE;
+  const imageAlt = routeSeo.imageAlt ?? '"mini Fórmula 1" eléctrico de Fórmula SAE de UTN BA Motorsport';
   return {
     ...routeSeo,
     pathname: normalizedPath,
@@ -73,14 +81,14 @@ export function getSeoForPath(pathname) {
     ogTitle: routeSeo.title,
     ogDescription: routeSeo.description,
     ogUrl: canonical,
-    ogImage: DEFAULT_OG_IMAGE,
-    ogImageAlt: '"mini Fórmula 1" eléctrico de Fórmula SAE de UTN BA Motorsport',
+    ogImage: image,
+    ogImageAlt: imageAlt,
     ogLocale: 'es_AR',
     twitterCard: 'summary_large_image',
     twitterTitle: routeSeo.title,
     twitterDescription: routeSeo.description,
-    twitterImage: DEFAULT_OG_IMAGE,
-    twitterImageAlt: '"mini Fórmula 1" eléctrico de Fórmula SAE de UTN BA Motorsport',
+    twitterImage: image,
+    twitterImageAlt: imageAlt,
   };
 }
 

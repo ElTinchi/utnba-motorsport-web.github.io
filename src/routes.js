@@ -14,6 +14,7 @@ export const ROUTES = {
   news: '/novedades',
   team: '/el-equipo',
   car: '/el-auto',
+  campusCircuit: '/circuito',
   academy: '/la-academia',
   aboutFormulaStudent: '/formula-sae',
   joinUs: '/sumate',

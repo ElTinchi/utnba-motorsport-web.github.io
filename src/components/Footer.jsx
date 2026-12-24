@@ -29,7 +29,7 @@ export default function Footer() {
         </div>
 
         <nav className="footer__nav" aria-label={t('footer.navLabel')}>
-          <div className="footer__column"><span className="footer__heading">{t('footer.exploreLabel')}</span><NavLink to={ROUTES.team} className="footer__link">{t('nav.team')}</NavLink><NavLink to={ROUTES.car} className="footer__link">{t('nav.car')}</NavLink><NavLink to={ROUTES.academy} className="footer__link">{t('nav.academy')}</NavLink><NavLink to={ROUTES.aboutFormulaStudent} className="footer__link">{t('nav.aboutFormulaStudent')}</NavLink></div>
+          <div className="footer__column"><span className="footer__heading">{t('footer.exploreLabel')}</span><NavLink to={ROUTES.team} className="footer__link">{t('nav.team')}</NavLink><NavLink to={ROUTES.car} className="footer__link">{t('nav.car')}</NavLink><NavLink to={ROUTES.campusCircuit} className="footer__link">{t('nav.campusCircuit')}</NavLink><NavLink to={ROUTES.academy} className="footer__link">{t('nav.academy')}</NavLink><NavLink to={ROUTES.aboutFormulaStudent} className="footer__link">{t('nav.aboutFormulaStudent')}</NavLink></div>
           <div className="footer__column"><span className="footer__heading">{t('footer.connectLabel')}</span><NavLink to={ROUTES.news} className="footer__link">{t('nav.news')}</NavLink><NavLink to={ROUTES.joinUs} className="footer__link">{t('nav.joinUs')}</NavLink><NavLink to={ROUTES.sponsors} className="footer__link">{t('nav.sponsors')}</NavLink><a href="/llms.txt" className="footer__link">{t('footer.aiInfo')}</a></div>
         </nav>
 

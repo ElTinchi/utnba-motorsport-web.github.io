@@ -11,6 +11,7 @@ import './styles/route-loading.css';
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Team = lazy(() => import('./pages/Team.jsx'));
 const Car = lazy(() => import('./pages/Car.jsx'));
+const CampusCircuit = lazy(() => import('./pages/CampusCircuit.jsx'));
 const Academy = lazy(() => import('./pages/Academy.jsx'));
 const FormulaStudent = lazy(() => import('./pages/FormulaStudent.jsx'));
 const JoinUs = lazy(() => import('./pages/JoinUs.jsx'));
@@ -95,6 +96,7 @@ export default function App() {
           <Route path={ROUTES.news} element={<News />} />
           <Route path={ROUTES.team} element={<Team />} />
           <Route path={ROUTES.car} element={<Car />} />
+          <Route path={ROUTES.campusCircuit} element={<CampusCircuit />} />
           <Route path={ROUTES.academy} element={<Academy />} />
           <Route path={ROUTES.aboutFormulaStudent} element={<FormulaStudent />} />
           <Route path={ROUTES.joinUs} element={<JoinUs />} />

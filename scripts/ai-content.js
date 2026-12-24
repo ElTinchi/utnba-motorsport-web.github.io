@@ -3,7 +3,8 @@ import path from 'node:path';
 import { SPONSORS } from '../src/data/sponsors.js';
 import { PRESS } from '../src/data/press.js';
 import { POLICY_CONTENT } from '../src/data/policyContent.js';
-import { COMMERCIAL_CONTACT_HREF } from '../src/routes.js';
+import { TRACK_FILE, CAR_MOD } from '../src/data/campusCircuit.js';
+import { COMMERCIAL_CONTACT_HREF, ROUTES } from '../src/routes.js';
 import { SITE_URL } from '../src/seo.js';
 
 const plain = value => String(value || '').replace(/<\/?strong>/g, '**').replace(/<[^>]+>/g, '');
@@ -23,6 +24,7 @@ export function buildAiDocuments(locale, news) {
   const benefits = sections(locale.sponsorsPage.benefits.items);
   const routeLinks = [
     ['Equipo y áreas', '/el-equipo'], ['Mini Fórmula 1 eléctrico', '/el-auto'],
+    ['Circuito Campus para Assetto Corsa', ROUTES.campusCircuit],
     ['Academia', '/la-academia'], ['Fórmula SAE', '/formula-sae'],
     ['Patrocinio', '/sponsors'], ['Novedades', '/novedades'], ['Sumarse como estudiante', '/sumate'],
   ].map(([name, route]) => link(name, SITE_URL + route)).join('\n');
@@ -31,6 +33,19 @@ export function buildAiDocuments(locale, news) {
   add('el-equipo.md', 'UTN BA Motorsport: equipo y áreas', '/el-equipo', `${paragraphs(locale.teamPage.storyParagraphs)}\n\n## Las siete áreas\n\n${sections(Object.values(locale.areas.items))}\n${section('Continuidad del proyecto', locale.home.motivationBody)}`);
   const specs = Object.values(locale.carPage.specs).map(item => `- **${item.label}:** ${item.value}`).join('\n');
   add('el-auto.md', 'Nuestro Mini Fórmula 1 eléctrico', '/el-auto', `${locale.carPage.intro}\n\n${paragraphs(locale.carPage.projectParagraphs)}\n\n${explanation}\n\n## Datos públicos\n\n${specs}\n\n${locale.carPage.specsNote}\n\n${section('Visor 3D y tu logo', locale.carPage.viewer.text)}\n${(locale.carPage.viewer.bullets || []).map(item => `- ${item}`).join('\n')}\n\n[Explorar el auto y probar un logo](${SITE_URL}/visor/visor.html)\n\nEl render y el modelo 3D son representaciones de trabajo. Ubicaciones y condiciones finales de patrocinio se acuerdan en una reunión.\n\n${booking}`);
+  const circuit = locale.campusCircuit;
+  const installSteps = [
+    circuit.stepDownload.replace(/<download>(.*?)<\/download>/, `[$1](${TRACK_FILE})`),
+    circuit.stepExtract.replace(/<\/?folder>/g, '\x60'),
+    circuit.stepPlay,
+  ].map((step, index) => `${index + 1}. ${step}`).join('\n');
+  add('circuito.md', 'Circuito Campus para Assetto Corsa', ROUTES.campusCircuit, [
+    circuit.story,
+    circuit.credit,
+    link(circuit.download, TRACK_FILE),
+    `## ${circuit.installTitle}\n\n${installSteps}`,
+    `## ${circuit.carLabel}\n\nBIZKOR 01 EV. ${circuit.carDescription}\n\n${link(circuit.carDownload, CAR_MOD)}`,
+  ].join('\n\n'));
   add('la-academia.md', 'Academia Motorsport: Rookie, Baja SAE y Fórmula SAE', '/la-academia', `${locale.motorsportPage.intro}\n\n${sections(locale.motorsportPage.sections)}`);
   add('formula-sae.md', 'Qué es la Fórmula SAE (FSAE / Fórmula Student)', '/formula-sae', `${locale.cinematic.explainer.text}\n\n${explanation}\n\n${locale.fsPage.adaptNotice}\n\n${sections(locale.fsPage.sections)}\n${section(locale.fsPage.dynamicTitle, locale.fsPage.dynamicIntro)}\n${sections(locale.fsPage.dynamicEvents)}\n${section(locale.fsPage.staticTitle, locale.fsPage.staticIntro)}\n${sections(locale.fsPage.staticEvents)}`);
   add('sponsors.md', 'Ser sponsor de UTN BA Motorsport', '/sponsors', `${locale.sponsorsPage.intro}\n\n${section('Cómo empezar', locale.sponsorStory.invitation)}\n${booking}\n\n## Beneficios y acciones\n\n${benefits}\n${locale.sponsorsPage.benefits.continuity}\n\n${locale.sponsorsPage.benefits.note}\n\n## Personas, industria y exposición\n\n${sections(locale.sponsorStory.chapters)}\n## Cómo construimos la alianza\n\n${sections(locale.sponsorsPage.partnership.steps)}\n## Organizaciones que aparecen en el sitio\n\n${SPONSORS.map(sponsor => link(sponsor.name, sponsor.href)).join('\n')}\n\nEsta lista refleja las organizaciones mostradas en el carrusel público; no asigna categorías, importes ni exclusividades. Una empresa mencionada en una visita o en una noticia no se convierte automáticamente en sponsor.\n\n## Visibilidad en medios\n\n${PRESS.map(outlet => link(outlet.name, outlet.href)).join('\n')}\n\nCoberturas editoriales anteriores no garantizan futuras apariciones, vistas, ventas o menciones individuales. Acciones, producción de contenido y activaciones se acuerdan con cada empresa.\n\n${booking}`);
